@@ -2,7 +2,7 @@
 
 Solutions for Questions 1 to 3 (R, Pharmaverse) and the bonus Question 4 (Python).
 
-## Repository structure
+## Repository Structure
 
 ```
 .
@@ -14,13 +14,32 @@ Solutions for Questions 1 to 3 (R, Pharmaverse) and the bonus Question 4 (Python
 ├── question_3_tlg/
 │   ├── 01_create_ae_summary_table.R
 │   └── 02_create_visualizations.R
-└── question_4/
+└── question_4_GenAI/
     ├── question_4.py
     ├── test_question_4.py
     └── adae.csv
 ```
+## Folder Contents
 
-Each R folder also holds its outputs and log files.
+| Folder | File | What it is |
+|---|---|---|
+| `question_1_sdtm` | `01_create_ds_domain.R` | Creates the DS domain |
+| | `01_create_ds_domain.log` | Log from running the script |
+| | `ds.xpt` | Final DS dataset |
+| `question_2_adam` | `01_create_adsl.R` | Creates the ADSL dataset |
+| | `01_create_adsl.log` | Log from running the script |
+| | `adsl.xpt` | Final ADSL dataset |
+| `question_3_tlg` | `01_create_ae_summary_table.R` | Creates the AE summary table |
+| | `01_create_ae_summary_table.log` | Log for the table script |
+| | `ae_summary_table.html` | Final summary table |
+| | `02_create_visualizations.R` | Creates the two plots |
+| | `02_create_visualizations.log` | Log for the plot script |
+| | `ae_sev.png` | AE severity by treatment |
+| | `ae_freq.png` | Top 10 AEs with 95% CIs |
+| `question_4_GenAI` | `question_4.py` | The data agent |
+| | `test_question_4.py` | Runs three example questions |
+| | `test_output.txt` | Saved results of the test run |
+| | `adae.csv` | Input AE data |
 
 ## Set-up
 
@@ -33,6 +52,7 @@ install.packages(c("sdtm.oak", "pharmaverseraw", "pharmaversesdtm", "dplyr", "ha
 
 ## Question 1: SDTM DS domain
 
+- **Folder:** `question_1_sdtm`
 - **Script:** `01_create_ds_domain.R`
 - **Objective:** Create an SDTM Disposition (DS) domain dataset from raw clinical trial data using the {sdtm.oak}.
 - **Input:** `pharmaverseraw::ds_raw`, `pharmaversesdtm::dm` and `study_ct.csv`
@@ -41,6 +61,7 @@ install.packages(c("sdtm.oak", "pharmaverseraw", "pharmaversesdtm", "dplyr", "ha
 
 ## Question 2: ADaM ADSL
 
+- **Folder:** `question_2_adsl`
 - **Script:** `02_create_adsl.R`
 - **Objective:** Create an ADSL (Subject Level) dataset using SDTM source data, the {admiral} family of packages, and tidyverse tools.
 - **Input:** DM, VS, EX, DS and AE from `{pharmaversesdtm}`
@@ -56,11 +77,13 @@ install.packages(c("sdtm.oak", "pharmaverseraw", "pharmaversesdtm", "dplyr", "ha
 
 ## Question 3: Adverse Events Reporting
 
+- **Folder:** `question_3_tlg`
+- **Script:**
+    -  `01_create_ae_summary_table.R`: table of treatment-emergent AEs by treatment arm,
+        with a total column, sorted by descending frequency (`{gtsummary}`)
+    -  `02_create_visualizations.R`: AE severity by treatment, and the top 10 frequently occurring AEs with
+  95% confidence intervals (`{ggplot2}`)   
 - **Input:** `pharmaverseadam::adae` and `pharmaverseadam::adsl`
-- `01_create_ae_summary_table.R`: table of treatment-emergent AEs by treatment arm,
-  with a total column, sorted by descending frequency (`{gtsummary}`)
-- `02_create_visualizations.R`: AE severity by treatment, and the top 10 frequently occurring AEs with
-  95% confidence intervals (`{ggplot2}`)
 - **Output:** `ae_summary_table.html`, `AE_serv.png`, and `AE_freq.png`
 
 ## Question 4: GenAI Clinical Data Assistant
