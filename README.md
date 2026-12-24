@@ -10,7 +10,7 @@ Solutions for Questions 1 to 3 (R, Pharmaverse) and the bonus Question 4 (Python
 ├── question_1_sdtm/
 │   └── 01_create_ds_domain.R
 ├── question_2_adam/
-│   └── create_adsl.R
+│   └── 01_create_adsl.R
 ├── question_3_tlg/
 │   ├── 01_create_ae_summary_table.R
 │   └── 02_create_visualizations.R
