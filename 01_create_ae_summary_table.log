@@ -1,0 +1,201 @@
+--------------------------------------------------------------------------------
+-                                logrx Metadata                                -
+--------------------------------------------------------------------------------
+This log was generated using logrx 0.4.0
+logrx package version: 0.4.0
+logrx build: CRAN (R 4.6.0)
+logrx link to repository: https://github.com/pharmaverse/logrx
+--------------------------------------------------------------------------------
+-                          User and File Information                           -
+--------------------------------------------------------------------------------
+User: huangyuqing
+File Name: 01_create_ae_summary_table.R
+File Path: /Users/huangyuqing/Desktop/practice
+File HashSum: 922dead87c4f8453d4d118dc4d122e90f8d0301b
+--------------------------------------------------------------------------------
+-                             Session Information                              -
+--------------------------------------------------------------------------------
+─ Session info ─────────────────────────────────────────────────────────────────
+ setting  value
+ version  R version 4.6.2 (2026-10-29)
+ os       macOS Sequoia 15.5
+ system   aarch64, darwin23
+ ui       RStudio
+ language (EN)
+ collate  en_US.UTF-8
+ ctype    en_US.UTF-8
+ tz       America/Toronto
+ date     2026-12-23
+ rstudio  2026.11.1+204 Montauk Daisy (desktop)
+ pandoc   NA
+ quarto   1.10.19
+	  @ /Applications/RStudio.app/Contents/Resources/app/quarto/bin/quarto
+
+─ Packages ─────────────────────────────────────────────────────────────────────
+ package         * version date (UTC) lib source
+ admiral         * 1.6.1   2026-12-07 [1] CRAN (R 4.6.2)
+ admiraldev        1.6.1   2026-12-04 [1] CRAN (R 4.6.1)
+ assertthat        0.2.1   2019-03-21 [1] CRAN (R 4.6.0)
+ backports         1.5.1   2026-04-03 [1] CRAN (R 4.6.0)
+ broom             1.0.13  2026-05-14 [1] CRAN (R 4.6.0)
+ cards             0.9.0   2026-08-21 [1] CRAN (R 4.6.1)
+ cellranger        1.1.0   2016-07-27 [1] CRAN (R 4.6.0)
+ checkmate         2.3.4   2026-02-03 [1] CRAN (R 4.6.0)
+ cli               3.6.6   2026-04-09 [1] CRAN (R 4.6.0)
+ digest            0.6.39  2025-11-19 [1] CRAN (R 4.6.0)
+ dplyr           * 1.2.1   2026-04-03 [1] CRAN (R 4.6.0)
+ evaluate          1.0.5   2025-08-27 [1] CRAN (R 4.6.0)
+ farver            2.1.2   2024-05-13 [1] CRAN (R 4.6.0)
+ fastmap           1.2.0   2024-05-15 [1] CRAN (R 4.6.0)
+ forcats           1.0.1   2025-09-25 [1] CRAN (R 4.6.0)
+ formatters      * 0.5.13  2026-09-15 [1] CRAN (R 4.6.1)
+ fs                2.1.0   2026-04-18 [1] CRAN (R 4.6.0)
+ generics          0.1.4   2025-05-09 [1] CRAN (R 4.6.0)
+ ggplot2           4.0.5   2026-12-03 [1] CRAN (R 4.6.1)
+ glue              1.8.1   2026-04-17 [1] CRAN (R 4.6.0)
+ gt                1.4.0   2026-10-15 [1] CRAN (R 4.6.1)
+ gtable            0.3.6   2024-10-25 [1] CRAN (R 4.6.0)
+ gtsummary       * 2.7.0   2026-11-28 [1] CRAN (R 4.6.1)
+ haven           * 2.6.0   2026-12-02 [1] CRAN (R 4.6.1)
+ hms               1.1.4   2025-10-17 [1] CRAN (R 4.6.0)
+ htmltools         0.5.9   2025-12-04 [1] CRAN (R 4.6.0)
+ knitr             1.52    2026-09-06 [1] CRAN (R 4.6.1)
+ lattice           0.23-1  2026-08-12 [1] CRAN (R 4.6.2)
+ lifecycle         1.0.5   2026-01-08 [1] CRAN (R 4.6.0)
+ litedown          1.0     2026-11-02 [1] CRAN (R 4.6.1)
+ logrx             0.4.0   2025-05-05 [1] CRAN (R 4.6.0)
+ lubridate         1.9.5   2026-02-04 [1] CRAN (R 4.6.0)
+ magrittr          2.0.5   2026-04-04 [1] CRAN (R 4.6.0)
+ markdown          2.1     2026-10-27 [1] CRAN (R 4.6.1)
+ Matrix            1.7-6   2026-07-25 [1] CRAN (R 4.6.2)
+ metacore          0.3.0   2026-04-22 [1] CRAN (R 4.6.0)
+ metatools       * 0.3.0   2026-04-28 [1] CRAN (R 4.6.0)
+ nestcolor         0.1.3   2025-01-21 [1] CRAN (R 4.6.0)
+ otel              0.3.0   2026-11-07 [1] CRAN (R 4.6.1)
+ pharmaverseadam * 1.4.0   2026-10-14 [1] CRAN (R 4.6.1)
+ pharmaverseraw  * 0.1.1   2025-08-30 [1] CRAN (R 4.6.0)
+ pharmaversesdtm * 1.6.0   2026-12-01 [1] CRAN (R 4.6.1)
+ pillar            1.11.1  2025-09-17 [1] CRAN (R 4.6.0)
+ pkgconfig         2.0.3   2019-09-22 [1] CRAN (R 4.6.0)
+ purrr             1.2.2   2026-04-10 [1] CRAN (R 4.6.0)
+ R6                2.6.1   2025-02-15 [1] CRAN (R 4.6.0)
+ rbibutils         2.4.1   2026-01-21 [1] CRAN (R 4.6.0)
+ RColorBrewer      1.1-3   2022-04-03 [1] CRAN (R 4.6.0)
+ Rdpack            2.6.6   2026-02-08 [1] CRAN (R 4.6.0)
+ readxl            1.6.0   2026-10-17 [1] CRAN (R 4.6.1)
+ rlang             1.3.0   2026-07-05 [1] CRAN (R 4.6.1)
+ roxygen2          8.1.2   2026-12-01 [1] CRAN (R 4.6.1)
+ rtables         * 0.6.17  2026-10-01 [1] CRAN (R 4.6.1)
+ S7                1.0.1   2026-12-04 [1] CRAN (R 4.6.1)
+ sass              0.5.0   2026-11-20 [1] CRAN (R 4.6.1)
+ scales            1.4.0   2025-04-24 [1] CRAN (R 4.6.0)
+ sdtm.oak        * 0.2.0   2025-05-22 [1] CRAN (R 4.6.0)
+ sessioninfo       1.2.4   2026-06-04 [1] CRAN (R 4.6.0)
+ stringi           1.8.9   2026-08-04 [1] CRAN (R 4.6.1)
+ stringr         * 1.6.0   2025-11-04 [1] CRAN (R 4.6.0)
+ survival          3.8-12  2026-09-09 [1] CRAN (R 4.6.2)
+ tern            * 0.9.13  2026-10-09 [1] CRAN (R 4.6.1)
+ tibble            3.3.1   2026-01-11 [1] CRAN (R 4.6.0)
+ tidyr             1.3.2   2025-12-19 [1] CRAN (R 4.6.0)
+ tidyselect        1.2.1   2024-03-11 [1] CRAN (R 4.6.0)
+ timechange        0.4.0   2026-01-29 [1] CRAN (R 4.6.0)
+ utf8              1.2.6   2025-06-08 [1] CRAN (R 4.6.0)
+ vctrs             0.7.4   2026-12-10 [1] CRAN (R 4.6.2)
+ withr             3.0.3   2026-06-19 [1] CRAN (R 4.6.0)
+ xfun              0.63    2026-11-30 [1] CRAN (R 4.6.1)
+ xml2              1.6.0   2026-06-22 [1] CRAN (R 4.6.1)
+
+ [1] /Library/Frameworks/R.framework/Versions/4.6/Resources/library
+ * ── Packages attached to the search path.
+
+─ External software ────────────────────────────────────────────────────────────
+ setting        value
+ cairo
+ cairoFT
+ pango
+ png
+ jpeg
+ tiff
+ tcl
+ curl           8.7.1
+ zlib           1.2.12
+ bzlib          1.0.8, 13-Jul-2019
+ xz             5.8.3
+ deflate        1.25
+ zstd           1.5.7
+ PCRE           10.47 2025-10-21
+ ICU            76.1
+ TRE            TRE 0.8.0 R_fixes (BSD)
+ iconv          Apple or GNU libiconv
+	  1.11 /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libR.dylib
+ readline       5.2
+
+	  BLAS           /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib
+
+	  lapack         /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib
+ lapack_version 3.12.1
+
+─ Python configuration ─────────────────────────────────────────────────────────
+ Python is not available
+
+────────────────────────────────────────────────────────────────────────────────
+--------------------------------------------------------------------------------
+-                               Masked Functions                               -
+--------------------------------------------------------------------------------
+function `tbl` from {package:dplyr} by .GlobalEnv
+function `%>%` from {package:metatools, package:stringr, package:dplyr} by package:admiral
+function `desc` from {package:dplyr} by package:admiral
+function `filter` from {package:stats} by package:dplyr
+function `lag` from {package:stats} by package:dplyr
+function `intersect` from {package:base} by package:dplyr
+function `setdiff` from {package:base} by package:dplyr
+function `setequal` from {package:base} by package:dplyr
+function `union` from {package:base} by package:dplyr
+function `ts` from {package:stats} by package:pharmaversesdtm
+function `cm` from {package:grDevices} by package:pharmaversesdtm
+function `plot` from {package:base} by package:graphics
+function `body<-` from {package:base} by package:methods
+function `kronecker` from {package:base} by package:methods
+--------------------------------------------------------------------------------
+-                          Used Package and Functions                          -
+--------------------------------------------------------------------------------
+{package:base} library, is.na, %in%, c, list
+{package:dplyr} filter
+{package:formatters} var_relabel
+{package:gt} gtsave
+{package:gtsummary} %>%, tbl_hierarchical, add_overall, sort_hierarchical, gather_ard, as_gt
+--------------------------------------------------------------------------------
+-                         Program Run Time Information                         -
+--------------------------------------------------------------------------------
+Start time: 2026-12-23 22:00:25 EST
+End time: 2026-12-23 22:00:26 EST
+Run time: 1 seconds
+--------------------------------------------------------------------------------
+-                             Errors and Warnings                              -
+--------------------------------------------------------------------------------
+Errors:
+	
+
+Warnings:
+	
+--------------------------------------------------------------------------------
+-                         Messages, Output, and Result                         -
+--------------------------------------------------------------------------------
+Messages:
+	Loading required package: rtables
+	Loading required package: formatters
+	Attaching package: ‘formatters’
+	The following object is masked from ‘package:base’:    %||%
+	Attaching package: ‘rtables’
+	The following object is masked from ‘package:utils’:    str
+	Registered S3 method overwritten by 'tern':  method   from   tidy.glm broom
+Output:
+	
+
+Result:
+	[1] "ae_summary_table.html"
+--------------------------------------------------------------------------------
+-                               Log Output File                                -
+--------------------------------------------------------------------------------
+Log name: 01_create_ae_summary_table.log
+Log path: /Users/huangyuqing/Desktop/practice
