@@ -15,8 +15,9 @@ Solutions for Questions 1 to 3 (R, Pharmaverse) and the bonus Question 4 (Python
 │   ├── 01_create_ae_summary_table.R
 │   └── 02_create_visualizations.R
 └── question_4_GenAI/
-    ├── question_4.py
-    ├── test_question_4.py
+    ├── 01_create_Gen.py
+    ├── test_script.py
+    ├── test_output.txt
     └── adae.csv
 ```
 ## Folder Contents
