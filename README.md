@@ -84,7 +84,7 @@ install.packages(c("sdtm.oak", "pharmaverseraw", "pharmaversesdtm", "dplyr", "ha
     -  `02_create_visualizations.R`: AE severity by treatment, and the top 10 frequently occurring AEs with
   95% confidence intervals (`{ggplot2}`)   
 - **Input:** `pharmaverseadam::adae` and `pharmaverseadam::adsl`
-- **Output:** `ae_summary_table.html`, `AE_serv.png`, and `AE_freq.png`
+- **Output:** `ae_summary_table.html`, `AE_sev.png`, and `AE_freq.png`
 
 ## Question 4: GenAI Clinical Data Assistant
 
